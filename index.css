@@ -1,0 +1,420 @@
+body {
+    margin: 0 auto;
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 30%, #7dd3fc 70%, #e0f2fe 100%);
+    text-align: center;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+    cursor: default;
+}
+
+/* Container das estrelinhas */
+.estrelinhas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.estrelinha {
+    position: absolute;
+    pointer-events: none;
+    font-size: 20px;
+    animation: estrelaCair 1.5s ease-out forwards;
+    filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.8));
+}
+
+@keyframes estrelaCair {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(0.2) rotate(360deg);
+    }
+}
+
+/* Decoração de fundo com corações */
+body::before {
+    content: '❤';
+    position: fixed;
+    font-size: 150px;
+    color: rgba(255, 255, 255, 0.4);
+    top: 10%;
+    left: 5%;
+    transform: rotate(-15deg);
+    z-index: 0;
+    animation: floatHeart 6s ease-in-out infinite;
+}
+
+body::after {
+    content: '❤';
+    position: fixed;
+    font-size: 120px;
+    color: rgba(255, 255, 255, 0.3);
+    bottom: 12%;
+    right: 5%;
+    transform: rotate(15deg);
+    z-index: 0;
+    animation: floatHeart 8s ease-in-out infinite reverse;
+}
+
+@keyframes floatHeart {
+    0%, 100% { transform: translateY(0) rotate(-15deg); }
+    50% { transform: translateY(-20px) rotate(-10deg); }
+}
+
+.fleur-de-leah-regular {
+    font-family: "Fleur De Leah", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* Container principal */
+.mural {
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    padding: 30px 25px;
+    box-shadow: 0 10px 30px rgba(1, 75, 124, 0.2);
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+h1 {
+    font-family: "Fleur De Leah", cursive;
+    color: #0369a1;
+    font-size: 3.5rem;
+    margin: 0 0 5px;
+    text-shadow: 2px 2px 4px rgba(1, 75, 124, 0.2);
+    letter-spacing: 3px;
+}
+
+.subtitulo {
+    display: block;
+    font-size: 1rem;
+    color: #0c4a6e;
+    margin-bottom: 15px;
+    font-weight: 300;
+    letter-spacing: 5px;
+}
+
+/* Contador de dias */
+.contador-dias {
+    background: linear-gradient(135deg, #bae6fd, #7dd3fc);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.contador-dias::before {
+    content: '✨';
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.contador-dias::after {
+    content: '✨';
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    animation: pulse 2s ease-in-out infinite 1s;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: translateY(-50%) scale(1); }
+    50% { opacity: 1; transform: translateY(-50%) scale(1.3); }
+}
+
+.contador-dias .dias-numero {
+    font-size: 2.5rem;
+    font-weight: bold;
+    display: block;
+    line-height: 1;
+}
+
+.contador-dias .dias-texto {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-top: 5px;
+}
+
+/* Moldura da foto */
+.moldura {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: inset 0 0 20px rgba(1, 75, 124, 0.1);
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid #bae6fd;
+}
+
+.moldura:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(1, 75, 124, 0.25);
+}
+
+img {
+    width: 100%;
+    max-width: 280px;
+    height: 280px;
+    border: 5px solid #bae6fd;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 0 auto;
+}
+
+.moldura:hover img {
+    border-color: #38bdf8;
+}
+
+/* Container da cartinha */
+.cartinha-container {
+    margin: 20px 0;
+    position: relative;
+}
+
+/* Botão da cartinha */
+.botao-cartinha {
+    background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.botao-cartinha:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+}
+
+.botao-cartinha:active {
+    transform: translateY(0);
+}
+
+.botao-icone {
+    font-size: 1.5rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Cartinha que abre */
+.cartinha-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.cartinha-overlay.aberta {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.cartinha-aberta {
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border-radius: 15px;
+    padding: 40px 30px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    animation: abrirCartinha 0.5s ease;
+    border: 3px solid #7dd3fc;
+}
+
+@keyframes abrirCartinha {
+    0% {
+        transform: scale(0.5) rotateY(90deg);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) rotateY(0deg);
+        opacity: 1;
+    }
+}
+
+.cartinha-aberta::before {
+    content: '💌';
+    position: absolute;
+    top: -25px;
+    left: 20px;
+    font-size: 3rem;
+    background: white;
+    border-radius: 50%;
+    padding: 10px;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+}
+
+.botao-fechar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: #7dd3fc;
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(56, 189, 248, 0.3);
+}
+
+.botao-fechar:hover {
+    background: #0ea5e9;
+    transform: rotate(90deg);
+}
+
+.cartinha-conteudo {
+    font-family: 'Segoe UI', cursive;
+    color: #0c4a6e;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    text-align: left;
+    padding: 20px 0;
+    font-style: italic;
+}
+
+.assinatura {
+    text-align: right;
+    margin-top: 20px;
+    font-family: "Fleur De Leah", cursive;
+    font-size: 2rem;
+    color: #0369a1;
+    border-top: 2px solid #bae6fd;
+    padding-top: 15px;
+}
+
+.instrucao {
+    color: #0369a1;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    opacity: 0.9;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.contador-fotos {
+    color: #7dd3fc;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.contador-fotos span {
+    background: #e0f2fe;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: #0369a1;
+}
+
+.decoracao-canto {
+    position: fixed;
+    font-size: 2rem;
+    z-index: 0;
+    opacity: 0.6;
+}
+
+.decoracao-canto:first-of-type {
+    top: 20px;
+    left: 20px;
+    animation: pulse 4s ease-in-out infinite;
+}
+
+.decoracao-canto:last-of-type {
+    bottom: 20px;
+    right: 20px;
+    animation: pulse 4s ease-in-out infinite 2s;
+}
+
+/* Botões de navegação da cartinha */
+.navegacao-cartinha {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.botao-nav {
+    background: #bae6fd;
+    color: #0369a1;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.botao-nav:hover {
+    background: #7dd3fc;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.botao-nav:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
